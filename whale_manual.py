@@ -23,8 +23,10 @@ for d in data:
         label = "WHALE BERHENTI"
     elif (d["gede"] and d["naik"] > 5) or (not d["gede"] and d["naik"] > 10):
         label = "PUMP SESAT"
+    elif ratio >= 3:
+        label = "MANTUL DOANG"
     else:
-        label = "CEK MANUAL"
+        label = "AKUMULASI SEHAT"
 
     warning = "udah telat, tunggu koreksi" if ratio >= 3 else ""
     hasil.append((total, d, ratio, label, warning))
@@ -32,8 +34,8 @@ for d in data:
 hasil.sort(key=lambda x: x[0], reverse=True)
 
 for total, d, ratio, label, warning in hasil:
-    print(f"{d['koin']} | Total: ${total:,.0f} | {label}")
-    print(f"Hari ini: ${d['hari_ini']:,.0f} | 5 Hari: ${d['lima_hari']:,.0f} | Ratio: {ratio:.2f}x")
+    print(f"{d['koin']} | Total: {total:,.0f} token | {label}")
+    print(f"Hari ini: {d['hari_ini']:,.0f} token | 5 Hari: {d['lima_hari']:,.0f} token | Ratio: {ratio:.2f}x")
     if warning:
         print(warning)
     print()
