@@ -19,10 +19,10 @@ for d in data:
 
     if total < 0:
         label = "SKIP"
-    elif ratio < 0.3:
-        label = "WHALE BERHENTI"
     elif (d["gede"] and d["naik"] > 5) or (not d["gede"] and d["naik"] > 10):
         label = "PUMP SESAT"
+    elif ratio < 0.3:
+        label = "WHALE BERHENTI"
     elif ratio >= 3:
         label = "MANTUL DOANG"
     elif 0.8 <= ratio <= 2.5:
